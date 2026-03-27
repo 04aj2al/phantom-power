@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Green Energy | Calculator</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <nav class="nav container">
+      <a class="brand" href="index.html">
+        <span class="brand-logo">GE</span>
+        <span class="brand-text">
+          <strong>Green Energy</strong>
+          <small>Smart Saving Products</small>
+        </span>
+      </a>
+      <button class="menu-toggle" aria-label="Toggle navigation">☰</button>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a class="active" href="calculator.html">Calculator</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="faq.html">FAQ</a></li>
+        <li><a href="privacy.html">Privacy</a></li>
+        <li><a class="btn btn-small" href="logout.html">Log Out</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="container page">
+    <section class="page-head animate-up">
+      <h1>Idle Appliance Impact Calculator</h1>
+      <p>Calculate yearly electricity cost and CO2 emissions from appliances left plugged in 24/7.</p>
+    </section>
+
+    <section class="calculator-layout">
+      <form id="calculator-form" class="card">
+        <h2>Input Details</h2>
+        <label for="electricityRate">Electricity Rate (₹/kWh)</label>
+        <input id="electricityRate" type="number" min="0" step="0.01" value="8.00" required>
+
+        <label for="applianceSelect">Select Appliance</label>
+        <select id="applianceSelect"></select>
+
+        <label for="quantity">Quantity</label>
+        <input id="quantity" type="number" min="1" step="1" value="1" required>
+
+        <div class="button-row">
+          <button class="btn" type="button" id="addAppliance">Add Appliance</button>
+          <button class="btn btn-outline" type="button" id="resetAll">Reset</button>
+        </div>
+      </form>
+
+      <section class="card">
+        <h2>Selected Appliances</h2>
+        <ul id="selectedList" class="selected-list"></ul>
+      </section>
+    </section>
+
+    <section class="results-grid">
+      <article class="metric card">
+        <h3>Total Annual Cost</h3>
+        <p id="totalCost">₹0.00</p>
+      </article>
+      <article class="metric card">
+        <h3>Total Annual CO2</h3>
+        <p id="totalCO2">0.00 kg</p>
+      </article>
+      <article class="metric card">
+        <h3>Biggest Energy Vampire</h3>
+        <p id="biggestVampire">-</p>
+      </article>
+    </section>
+
+    <section class="card chart-wrap">
+      <h2>Energy Vampire Visualization</h2>
+      <div class="chart-grid">
+        <div>
+          <h3>Bar Chart (Annual Cost)</h3>
+          <canvas id="impactChart" aria-label="Annual appliance impact bar chart" role="img"></canvas>
+        </div>
+        <div>
+          <h3>Pie Chart (Cost Share)</h3>
+          <canvas id="impactPieChart" aria-label="Annual appliance impact pie chart" role="img"></canvas>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>© 2026 Green Energy. All rights reserved.</p>
+      <p>Product: Idle Appliance Impact Calculator</p>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
